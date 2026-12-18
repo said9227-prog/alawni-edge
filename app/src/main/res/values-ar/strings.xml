@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">العوني إيدج</string>
+    <string name="app_subtitle">اللوحة الجانبية العائمة الذكية</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_apps">التطبيقات</string>
+    <string name="nav_tools">الأدوات</string>
+    <string name="nav_customize">التخصيص</string>
+    <string name="nav_more">المزيد</string>
+
+    <!-- Welcome & Onboarding -->
+    <string name="welcome_title">مرحباً بك في العوني إيدج</string>
+    <string name="welcome_desc">لوحة جانبية خفيفة وسريعة موفرة للبطارية والذاكرة، تمنحك وصولاً فورياً لتطبيقاتك وأدواتك وجهات اتصالك وحافظتك وملفاتك الشخصية.</string>
+    <string name="welcome_pill_lightweight">استهلاك منخفض للبطارية والذاكرة</string>
+    <string name="welcome_pill_offline">محلي 100% وبخصوصية تامة</string>
+    <string name="welcome_pill_profiles">5 ملفات شخصية ذكية</string>
+    <string name="btn_get_started">ابدأ الآن</string>
+    <string name="btn_skip_to_home">فتح لوحة التحكم</string>
+
+    <!-- Permissions Setup -->
+    <string name="screen_permissions">إعداد الصلاحيات</string>
+    <string name="perm_overlay_title">الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_overlay_desc">مطلوبة لعرض المقبض الجانبي العائم واللوحة المنبثقة فوق التطبيقات.</string>
+    <string name="perm_notif_title">إشعار الخدمة المستمرة</string>
+    <string name="perm_notif_desc">يحافظ على استقرار المقبض الجانبي في Android 12+ مع أزرار تحكم سريعة.</string>
+    <string name="perm_contacts_title">جهات الاتصال (اختياري)</string>
+    <string name="perm_contacts_desc">تُطلب فقط عند رغبتك في إضافة اختصارات لجهات الاتصال داخل اللوحة.</string>
+    <string name="perm_battery_title">تحسين البطارية</string>
+    <string name="perm_battery_desc">يمنع النظام من إيقاف المقبض في الخلفية إذا رغبت في بقائه متاحاً دائماً.</string>
+    <string name="status_granted">مفعّلة</string>
+    <string name="status_needed">تحتاج تفعيل</string>
+    <string name="status_optional">اختياري</string>
+    <string name="btn_grant">تفعيل</string>
+    <string name="btn_open_settings">فتح الإعدادات</string>
+    <string name="btn_continue">متابعة</string>
+
+    <!-- Home Dashboard -->
+    <string name="edge_service_active">المقبض الجانبي نشط</string>
+    <string name="edge_service_inactive">المقبض الجانبي متوقف</string>
+    <string name="btn_start_edge">تشغيل المقبض</string>
+    <string name="btn_stop_edge">إيقاف المقبض</string>
+    <string name="btn_open_panel_preview">معاينة اللوحة</string>
+    <string name="active_profile_label">الملف الشخصي النشط</string>
+    <string name="quick_access_grid">مركز التحكم</string>
+    <string name="card_favorites">المفضلة</string>
+    <string name="card_shortcuts">الاختصارات</string>
+    <string name="card_profiles">الملفات</string>
+    <string name="card_clipboard">الحافظة</string>
+    <string name="card_contacts">جهات الاتصال</string>
+    <string name="card_service">الخدمة</string>
+    <string name="card_permissions">الصلاحيات</string>
+    <string name="card_about">حول التطبيق</string>
+    <string name="memory_footprint_label">ذاكرة التطبيق</string>
+    <string name="cached_icons_label">الأيقونات المخزنة</string>
+
+    <!-- Edge Panel Sections -->
+    <string name="section_apps">التطبيقات</string>
+    <string name="section_recent">الأخيرة</string>
+    <string name="section_favorites">المفضلة</string>
+    <string name="section_tools">الأدوات</string>
+    <string name="section_contacts">جهات الاتصال</string>
+    <string name="section_clipboard">الحافظة</string>
+    <string name="section_shortcuts">الاختصارات</string>
+
+    <!-- Apps Manager -->
+    <string name="search_apps_hint">ابحث في التطبيقات المثبتة…</string>
+    <string name="tab_all_apps">كل التطبيقات</string>
+    <string name="tab_folders">المجلدات</string>
+    <string name="tab_hidden">المخفية</string>
+    <string name="btn_create_folder">مجلد جديد</string>
+    <string name="folder_name_hint">اسم المجلد</string>
+    <string name="action_add_favorite">إضافة للمفضلة</string>
+    <string name="action_remove_favorite">إزالة من المفضلة</string>
+    <string name="action_hide_from_panel">إخفاء من اللوحة</string>
+    <string name="action_restore_to_panel">إظهار في اللوحة</string>
+    <string name="action_assign_folder">نقل لمجلد</string>
+    <string name="no_apps_found">لا توجد تطبيقات مطابقة</string>
+    <string name="most_used_title">الأكثر استخداماً</string>
+    <string name="recent_apps_title">المفتوحة مؤخراً</string>
+
+    <!-- Quick Tools -->
+    <string name="tool_flashlight">الكشاف</string>
+    <string name="tool_calculator">الآلة الحاسبة</string>
+    <string name="tool_camera">الكاميرا</string>
+    <string name="tool_recorder">مسجل الصوت</string>
+    <string name="tool_screenshot">لقطة شاشة</string>
+    <string name="tool_timer">المؤقت</string>
+    <string name="tool_notes">الملاحظات</string>
+    <string name="tool_volume">إعدادات الصوت</string>
+    <string name="tool_wifi">إعدادات Wi-Fi</string>
+    <string name="tool_bluetooth">إعدادات Bluetooth</string>
+    <string name="tool_system_settings">إعدادات النظام</string>
+    <string name="flashlight_on">الكشاف قيد التشغيل</string>
+    <string name="flashlight_off">الكشاف متوقف</string>
+    <string name="screenshot_saved">تم حفظ لقطة الشاشة في Pictures/AlawniEdge</string>
+    <string name="screenshot_cancelled">تم إلغاء التقاط الشاشة</string>
+    <string name="screenshot_failed">تعذر التقاط الشاشة</string>
+    <string name="tool_unavailable">غير مدعوم على هذا الجهاز</string>
+
+    <!-- Clipboard -->
+    <string name="clipboard_title">الحافظة الذكية</string>
+    <string name="clipboard_privacy_note">حفظ يدوي فقط. لا يتم حفظ كلمات المرور أو البيانات الحساسة تلقائياً.</string>
+    <string name="btn_save_current_clip">حفظ النص المنسوخ حالياً</string>
+    <string name="btn_clear_unpinned">مسح غير المثبت</string>
+    <string name="btn_clear_all">مسح الكل</string>
+    <string name="search_clipboard_hint">ابحث في الحافظة…</string>
+    <string name="clipboard_empty">لا توجد نصوص محفوظة. انسخ نصاً ثم اضغط حفظ.</string>
+    <string name="clipboard_copied">تم النسخ للحافظة</string>
+    <string name="clipboard_nothing_to_save">الحافظة فارغة أو محمية كبيانات حساسة</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">جهات الاتصال السريعة</string>
+    <string name="contacts_permission_needed">تُطلب صلاحية جهات الاتصال فقط عند اختيارك إضافة جهة اتصال سريعة.</string>
+    <string name="btn_pick_contact">إضافة جهة اتصال</string>
+    <string name="action_call">اتصال</string>
+    <string name="action_message">رسالة</string>
+    <string name="contacts_empty">لم تتم إضافة جهات اتصال سريعة بعد.</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcuts_title">الاختصارات الذكية</string>
+    <string name="btn_add_shortcut">إنشاء اختصار</string>
+    <string name="shortcut_title_hint">اسم الاختصار</string>
+    <string name="shortcut_target_hint">رابط، اسم حزمة، أو Deep Link</string>
+    <string name="shortcut_type_app">تشغيل تطبيق</string>
+    <string name="shortcut_type_url">موقع إلكتروني</string>
+    <string name="shortcut_type_deeplink">رابط عميق Deep Link</string>
+    <string name="shortcut_type_settings">إعداد نظام</string>
+    <string name="shortcut_invalid">تعذر التحقق من صلاحية هذا الاختصار على الجهاز</string>
+    <string name="shortcuts_empty">أنشئ اختصارات سريعة للتطبيقات أو المواقع أو الإعدادات.</string>
+
+    <!-- Profiles -->
+    <string name="profiles_title">الملفات الشخصية</string>
+    <string name="profile_work">العمل</string>
+    <string name="profile_gaming">الألعاب</string>
+    <string name="profile_social">التواصل</string>
+    <string name="profile_study">الدراسة</string>
+    <string name="profile_personal">شخصي</string>
+    <string name="btn_activate_profile">تفعيل</string>
+    <string name="profile_active_badge">نشط</string>
+
+    <!-- Customization -->
+    <string name="customization_title">التخصيص والإيماءات</string>
+    <string name="cat_appearance">المظهر واللغة</string>
+    <string name="cat_handle">المقبض الجانبي</string>
+    <string name="cat_panel">تخطيط اللوحة</string>
+    <string name="cat_gestures">نظام الإيماءات</string>
+    <string name="cat_power">الاهتزاز والطاقة</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="lang_system">لغة النظام</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="handle_side_left">الحافة اليسرى</string>
+    <string name="handle_side_right">الحافة اليمنى</string>
+    <string name="label_handle_position">الموضع الرأسي</string>
+    <string name="label_handle_size">حجم المقبض</string>
+    <string name="label_handle_opacity">شفافية المقبض</string>
+    <string name="label_handle_shape">شكل المقبض</string>
+    <string name="shape_pill">كبسولة</string>
+    <string name="shape_capsule">خط نحيف</string>
+    <string name="shape_tab">لسان جانبي</string>
+    <string name="label_panel_width">عرض اللوحة</string>
+    <string name="label_panel_height">ارتفاع اللوحة</string>
+    <string name="label_panel_columns">عدد الأعمدة</string>
+    <string name="label_icon_size">حجم الأيقونات</string>
+    <string name="label_item_spacing">المسافات</string>
+    <string name="label_panel_opacity">شفافية اللوحة</string>
+    <string name="label_hide_handle_temp">إخفاء المقبض مؤقتاً</string>
+    <string name="label_haptic_feedback">الاهتزاز التفاعلي</string>
+    <string name="label_animations">الرسوم المتحركة</string>
+    <string name="label_low_power">وضع توفير الطاقة الفائق</string>
+
+    <!-- Service Settings -->
+    <string name="service_settings_title">إعدادات الخدمة والتوافق</string>
+    <string name="label_start_on_boot">التشغيل بعد إعادة تشغيل الهاتف</string>
+    <string name="label_start_on_boot_desc">يعيد تشغيل المقبض تلقائياً بعد إعادة التشغيل عند توفر صلاحية الظهور فوق التطبيقات.</string>
+    <string name="btn_restart_service">إعادة تشغيل الخدمة بأمان</string>
+    <string name="btn_trim_memory">تفريغ ذاكرة الأيقونات</string>
+
+    <!-- App Info -->
+    <string name="app_info_title">حول العوني إيدج</string>
+    <string name="app_info_privacy_title">بنية محلية بخصوصية كاملة</string>
+    <string name="app_info_privacy_desc">لا يوجد حسابات، لا تتبع، لا إعلانات، لا تحليلات، ولا إذن إنترنت. جميع بياناتك تبقى محلياً على جهازك فقط.</string>
+    <string name="app_info_permissions_title">الصلاحيات المستخدمة وأسبابها</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_edge_name">خدمة المقبض الجانبي</string>
+    <string name="notif_channel_edge_desc">تحافظ على استجابة المقبض العائم العوني إيدج</string>
+    <string name="notif_channel_capture_name">التقاط الشاشة</string>
+    <string name="notif_channel_capture_desc">تعمل فقط أثناء التقاط لقطة الشاشة</string>
+    <string name="notif_edge_title">العوني إيدج نشط</string>
+    <string name="notif_edge_text">اسحب من المقبض الجانبي لفتح اللوحة</string>
+    <string name="notif_action_hide">إخفاء</string>
+    <string name="notif_action_show">إظهار</string>
+    <string name="notif_action_stop">إيقاف</string>
+    <string name="notif_capture_title">جارٍ التقاط لقطة الشاشة…</string>
+
+    <!-- Built-in Mini Utilities -->
+    <string name="timer_title">المؤقت السريع</string>
+    <string name="notes_title">ملاحظات سريعة</string>
+    <string name="note_hint">اكتب ملاحظة سريعة…</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_delete">حذف</string>
+    <string name="btn_close">إغلاق</string>
+    <string name="btn_add">إضافة</string>
+</resources>

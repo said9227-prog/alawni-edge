@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ALAWNI EDGE</string>
+    <string name="app_subtitle">Smart Floating Edge Sidebar</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_customize">Customize</string>
+    <string name="nav_more">More</string>
+
+    <!-- Welcome & Onboarding -->
+    <string name="welcome_title">Welcome to ALAWNI EDGE</string>
+    <string name="welcome_desc">A lightweight, battery-friendly edge panel engineered for instant access to your apps, tools, contacts, clipboard, and custom profiles.</string>
+    <string name="welcome_pill_lightweight">Ultra-Low RAM &amp; Battery</string>
+    <string name="welcome_pill_offline">100% Local &amp; Private</string>
+    <string name="welcome_pill_profiles">5 Smart Profiles</string>
+    <string name="btn_get_started">Get Started</string>
+    <string name="btn_skip_to_home">Open Dashboard</string>
+
+    <!-- Permissions Setup -->
+    <string name="screen_permissions">Permissions Setup</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Required to show the floating edge handle and slide-out panel above other apps.</string>
+    <string name="perm_notif_title">Service Notification</string>
+    <string name="perm_notif_desc">Keeps the edge handle alive reliably on Android 12+ with an optional quick toggle.</string>
+    <string name="perm_contacts_title">Contacts Access (Optional)</string>
+    <string name="perm_contacts_desc">Requested only if you add contact shortcuts to the edge panel.</string>
+    <string name="perm_battery_title">Battery Optimization</string>
+    <string name="perm_battery_desc">Prevents aggressive background kills if you want the handle always available.</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_needed">Action Needed</string>
+    <string name="status_optional">Optional</string>
+    <string name="btn_grant">Grant</string>
+    <string name="btn_open_settings">Open Settings</string>
+    <string name="btn_continue">Continue</string>
+
+    <!-- Home Dashboard -->
+    <string name="edge_service_active">Edge Handle Active</string>
+    <string name="edge_service_inactive">Edge Handle Stopped</string>
+    <string name="btn_start_edge">Start Edge Handle</string>
+    <string name="btn_stop_edge">Stop Edge Handle</string>
+    <string name="btn_open_panel_preview">Preview Panel</string>
+    <string name="active_profile_label">Active Profile</string>
+    <string name="quick_access_grid">Control Center</string>
+    <string name="card_favorites">Favorites</string>
+    <string name="card_shortcuts">Shortcuts</string>
+    <string name="card_profiles">Profiles</string>
+    <string name="card_clipboard">Clipboard</string>
+    <string name="card_contacts">Contacts</string>
+    <string name="card_service">Service</string>
+    <string name="card_permissions">Permissions</string>
+    <string name="card_about">App Info</string>
+    <string name="memory_footprint_label">App Heap</string>
+    <string name="cached_icons_label">Cached Icons</string>
+
+    <!-- Edge Panel Sections -->
+    <string name="section_apps">Apps</string>
+    <string name="section_recent">Recent</string>
+    <string name="section_favorites">Favorites</string>
+    <string name="section_tools">Tools</string>
+    <string name="section_contacts">Contacts</string>
+    <string name="section_clipboard">Clipboard</string>
+    <string name="section_shortcuts">Shortcuts</string>
+
+    <!-- Apps Manager -->
+    <string name="search_apps_hint">Search installed apps…</string>
+    <string name="tab_all_apps">All Apps</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_hidden">Hidden</string>
+    <string name="btn_create_folder">New Folder</string>
+    <string name="folder_name_hint">Folder name</string>
+    <string name="action_add_favorite">Favorite</string>
+    <string name="action_remove_favorite">Unfavorite</string>
+    <string name="action_hide_from_panel">Hide from Panel</string>
+    <string name="action_restore_to_panel">Show in Panel</string>
+    <string name="action_assign_folder">Move to Folder</string>
+    <string name="no_apps_found">No matching apps found</string>
+    <string name="most_used_title">Most Used</string>
+    <string name="recent_apps_title">Recently Launched</string>
+
+    <!-- Quick Tools -->
+    <string name="tool_flashlight">Flashlight</string>
+    <string name="tool_calculator">Calculator</string>
+    <string name="tool_camera">Camera</string>
+    <string name="tool_recorder">Voice Recorder</string>
+    <string name="tool_screenshot">Screenshot</string>
+    <string name="tool_timer">Timer</string>
+    <string name="tool_notes">Quick Notes</string>
+    <string name="tool_volume">Volume Settings</string>
+    <string name="tool_wifi">Wi-Fi Settings</string>
+    <string name="tool_bluetooth">Bluetooth Settings</string>
+    <string name="tool_system_settings">System Settings</string>
+    <string name="flashlight_on">Flashlight On</string>
+    <string name="flashlight_off">Flashlight Off</string>
+    <string name="screenshot_saved">Screenshot saved to Pictures/AlawniEdge</string>
+    <string name="screenshot_cancelled">Screenshot capture cancelled</string>
+    <string name="screenshot_failed">Could not capture screenshot</string>
+    <string name="tool_unavailable">Not supported on this device</string>
+
+    <!-- Clipboard -->
+    <string name="clipboard_title">Smart Clipboard</string>
+    <string name="clipboard_privacy_note">Manual capture only. Passwords and sensitive clips are never saved automatically.</string>
+    <string name="btn_save_current_clip">Save Current Clipboard</string>
+    <string name="btn_clear_unpinned">Clear Unpinned</string>
+    <string name="btn_clear_all">Clear All</string>
+    <string name="search_clipboard_hint">Search saved clips…</string>
+    <string name="clipboard_empty">No saved clips yet. Copy text and tap Save.</string>
+    <string name="clipboard_copied">Copied to clipboard</string>
+    <string name="clipboard_nothing_to_save">System clipboard is empty or marked sensitive</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">Quick Contacts</string>
+    <string name="contacts_permission_needed">Contacts permission is only requested when you choose to add quick contacts.</string>
+    <string name="btn_pick_contact">Add Contact Shortcut</string>
+    <string name="action_call">Dial</string>
+    <string name="action_message">Message</string>
+    <string name="contacts_empty">No contact shortcuts added yet.</string>
+
+    <!-- Shortcuts -->
+    <string name="shortcuts_title">Smart Shortcuts</string>
+    <string name="btn_add_shortcut">Create Shortcut</string>
+    <string name="shortcut_title_hint">Shortcut label</string>
+    <string name="shortcut_target_hint">URL, package, or deep link</string>
+    <string name="shortcut_type_app">App Launch</string>
+    <string name="shortcut_type_url">Website URL</string>
+    <string name="shortcut_type_deeplink">Deep Link</string>
+    <string name="shortcut_type_settings">System Setting</string>
+    <string name="shortcut_invalid">Target cannot be resolved on this device</string>
+    <string name="shortcuts_empty">Create fast shortcuts to apps, sites, or settings.</string>
+
+    <!-- Profiles -->
+    <string name="profiles_title">Edge Profiles</string>
+    <string name="profile_work">Work</string>
+    <string name="profile_gaming">Gaming</string>
+    <string name="profile_social">Social</string>
+    <string name="profile_study">Study</string>
+    <string name="profile_personal">Personal</string>
+    <string name="btn_activate_profile">Activate</string>
+    <string name="profile_active_badge">Active</string>
+
+    <!-- Customization -->
+    <string name="customization_title">Customization &amp; Gestures</string>
+    <string name="cat_appearance">Theme &amp; Language</string>
+    <string name="cat_handle">Edge Handle</string>
+    <string name="cat_panel">Edge Panel Layout</string>
+    <string name="cat_gestures">Gesture Engine</string>
+    <string name="cat_power">Feedback &amp; Power</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="lang_system">System</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="handle_side_left">Left Edge</string>
+    <string name="handle_side_right">Right Edge</string>
+    <string name="label_handle_position">Vertical Position</string>
+    <string name="label_handle_size">Handle Size</string>
+    <string name="label_handle_opacity">Handle Opacity</string>
+    <string name="label_handle_shape">Handle Shape</string>
+    <string name="shape_pill">Pill</string>
+    <string name="shape_capsule">Slim Line</string>
+    <string name="shape_tab">Edge Tab</string>
+    <string name="label_panel_width">Panel Width</string>
+    <string name="label_panel_height">Panel Height</string>
+    <string name="label_panel_columns">Grid Columns</string>
+    <string name="label_icon_size">Icon Size</string>
+    <string name="label_item_spacing">Item Spacing</string>
+    <string name="label_panel_opacity">Panel Opacity</string>
+    <string name="label_hide_handle_temp">Temporarily Hide Handle</string>
+    <string name="label_haptic_feedback">Haptic Vibration</string>
+    <string name="label_animations">Smooth Animations</string>
+    <string name="label_low_power">Ultra-Low Power Mode</string>
+
+    <!-- Service Settings -->
+    <string name="service_settings_title">Service &amp; Compatibility</string>
+    <string name="label_start_on_boot">Start Handle After Reboot</string>
+    <string name="label_start_on_boot_desc">Automatically restores your edge handle after device restart when overlay permission is granted.</string>
+    <string name="btn_restart_service">Restart Service Safely</string>
+    <string name="btn_trim_memory">Clear Icon Cache</string>
+
+    <!-- App Info -->
+    <string name="app_info_title">About ALAWNI EDGE</string>
+    <string name="app_info_privacy_title">Local-Only Privacy Architecture</string>
+    <string name="app_info_privacy_desc">No accounts, no cloud sync, no ads, no analytics, and no internet permission. All profiles, clips, notes, and preferences stay strictly on your device.</string>
+    <string name="app_info_permissions_title">Declared Permissions</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_edge_name">Edge Handle Service</string>
+    <string name="notif_channel_edge_desc">Keeps the floating ALAWNI EDGE handle responsive</string>
+    <string name="notif_channel_capture_name">Screen Capture</string>
+    <string name="notif_channel_capture_desc">Active only while capturing a screenshot</string>
+    <string name="notif_edge_title">ALAWNI EDGE is active</string>
+    <string name="notif_edge_text">Swipe from the edge handle to open your sidebar</string>
+    <string name="notif_action_hide">Hide</string>
+    <string name="notif_action_show">Show</string>
+    <string name="notif_action_stop">Stop</string>
+    <string name="notif_capture_title">Capturing screenshot…</string>
+
+    <!-- Built-in Mini Utilities -->
+    <string name="timer_title">Quick Timer</string>
+    <string name="notes_title">Quick Notes</string>
+    <string name="note_hint">Write a quick note…</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_add">Add</string>
+</resources>

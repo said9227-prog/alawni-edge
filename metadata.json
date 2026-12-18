@@ -1,0 +1,6 @@
+{
+  "name": "ALAWNI EDGE",
+  "description": "Lightweight floating edge sidebar, app launcher, quick tools, smart clipboard, contacts, shortcuts, and profiles for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
