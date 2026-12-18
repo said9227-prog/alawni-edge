@@ -15,17 +15,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
+  build:
     name: Build Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -34,21 +34,31 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # The legacy SDK package "tools" was removed from Google's SDK
+      # repository. Installing it through setup-android causes the job to fail.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
-      - name: Install Android 37 platform
-        run: sdkmanager "platforms;android-37"
-
-      - name: Verify Gradle wrapper
+      - name: Install required Android platform
         run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager --list_installed
+
+      - name: Verify project and toolchain
+        run: |
+          set -euo pipefail
           test -f gradle/wrapper/gradle-wrapper.jar
           test -f gradle/wrapper/gradle-wrapper.properties
+          test -f app/build.gradle.kts
           chmod +x ./gradlew
           java -version
           ./gradlew --version
 
-      - name: Set up Gradle cache
+      - name: Configure Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build Debug APK
@@ -56,26 +66,29 @@ jobs:
 
       - name: Verify Debug APK
         run: |
+          set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
+          file "$APK"
           ls -lh "$APK"
           sha256sum "$APK"
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: alawni-edge-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: ALAWNI-EDGE-debug-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Build and upload signed Release APK (optional)
+      - name: Build signed Release APK when signing secrets exist
         if: ${{ env.KEYSTORE_BASE64 != '' && env.STORE_PASSWORD != '' && env.KEY_PASSWORD != '' }}
+        shell: bash
         run: |
           set -euo pipefail
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$GITHUB_WORKSPACE/my-upload-key.jks"
-          test -s "$GITHUB_WORKSPACE/my-upload-key.jks"
-          export KEYSTORE_PATH="$GITHUB_WORKSPACE/my-upload-key.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/alawni-upload-key.jks"
+          test -s "$RUNNER_TEMP/alawni-upload-key.jks"
+          export KEYSTORE_PATH="$RUNNER_TEMP/alawni-upload-key.jks"
           ./gradlew --no-daemon --stacktrace :app:assembleRelease
           test -s app/build/outputs/apk/release/app-release.apk
 
@@ -83,26 +96,28 @@ jobs:
         if: ${{ env.KEYSTORE_BASE64 != '' && env.STORE_PASSWORD != '' && env.KEY_PASSWORD != '' }}
         uses: actions/upload-artifact@v4
         with:
-          name: alawni-edge-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: ALAWNI-EDGE-release-APK
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Run Unit Tests
+      - name: Run unit tests
+        if: always()
         continue-on-error: true
         run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest
 
-      - name: Run Android Lint
+      - name: Run lint
+        if: always()
         continue-on-error: true
         run: ./gradlew --no-daemon --stacktrace :app:lintDebug
 
-      - name: Upload Test and Lint Reports
+      - name: Upload diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alawni-edge-build-reports
+          name: ALAWNI-EDGE-diagnostic-reports
           path: |
-            app/build/reports/tests/
-            app/build/reports/lint-results-debug*
+            app/build/reports/
+            app/build/outputs/
           if-no-files-found: ignore
           retention-days: 14
