@@ -6,7 +6,6 @@ import android.graphics.PixelFormat
 import android.os.Build
 import android.view.Gravity
 import android.view.MotionEvent
-import android.view.View
 import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.compose.ui.platform.ComposeView
@@ -30,7 +29,6 @@ class EdgeWindowController(
 
   private var handleView: EdgeHandleView? = null
   private var handleParams: WindowManager.LayoutParams? = null
-
   private var panelContainer: FrameLayout? = null
   private var panelLifecycleOwner: OverlayLifecycleOwner? = null
   private var currentSettings: EdgeSettings = EdgeSettings()
@@ -65,35 +63,18 @@ class EdgeWindowController(
     }
   }
 
+  /**
+   * Open the Compose panel only after its WindowManager host and view-tree owners
+   * are installed. This avoids Compose resolving a missing Activity lifecycle owner
+   * during the first frame of a detached overlay view.
+   */
   fun openPanel(section: EdgePanelSection) {
-    if (panelContainer != null) {
-      closePanel()
-    }
+    if (panelContainer != null) return
+
     val density = context.resources.displayMetrics.density
     val displayHeight = resolveDisplayHeight()
-    val owner = OverlayLifecycleOwner().apply { onCreate() }
-    val composeView =
-      ComposeView(context).apply {
-        setViewTreeLifecycleOwner(owner)
-        setViewTreeViewModelStoreOwner(owner)
-        setViewTreeSavedStateRegistryOwner(owner)
-        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
-        setContent {
-          EdgePanelOverlayContent(
-            container = container,
-            initialSection = section,
-            onClosePanel = ::closePanel,
-            onOpenSettingsApp = {
-              val intent =
-                Intent(context, MainActivity::class.java).apply {
-                  addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                }
-              context.startActivity(intent)
-            },
-          )
-        }
-      }
-
+    val owner = OverlayLifecycleOwner()
+    val composeView = ComposeView(context)
     val wrapper =
       object : FrameLayout(context) {
         override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -103,17 +84,31 @@ class EdgeWindowController(
           }
           return super.onTouchEvent(event)
         }
-      }.apply {
-        setOnClickListener { closePanel() }
-        addView(composeView)
       }
 
-    val widthPx = (currentSettings.panelWidthDp * density).toInt()
-    val heightPx = (displayHeight * currentSettings.panelHeightFraction).toInt()
+    wrapper.setViewTreeLifecycleOwner(owner)
+    wrapper.setViewTreeViewModelStoreOwner(owner)
+    wrapper.setViewTreeSavedStateRegistryOwner(owner)
+    composeView.setViewTreeLifecycleOwner(owner)
+    composeView.setViewTreeViewModelStoreOwner(owner)
+    composeView.setViewTreeSavedStateRegistryOwner(owner)
+    composeView.setViewCompositionStrategy(
+      ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+    )
+    wrapper.addView(
+      composeView,
+      FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.MATCH_PARENT,
+        FrameLayout.LayoutParams.MATCH_PARENT,
+      ),
+    )
+    wrapper.setOnClickListener { /* Consume empty panel background without closing it. */ }
+
+    val widthPx = (currentSettings.panelWidthDp.coerceIn(200, 340) * density).toInt()
+    val heightPx = (displayHeight * currentSettings.panelHeightFraction.coerceIn(0.45f, 0.92f)).toInt()
     val gravity =
       Gravity.CENTER_VERTICAL or
         if (currentSettings.handleSide == HandleSide.RIGHT) Gravity.END else Gravity.START
-
     val params =
       WindowManager.LayoutParams(
         widthPx,
@@ -128,22 +123,46 @@ class EdgeWindowController(
         dimAmount = 0.28f
       }
 
-    runCatching {
+    try {
+      owner.onCreate()
       windowManager.addView(wrapper, params)
       panelContainer = wrapper
       panelLifecycleOwner = owner
-    }.onFailure {
+      owner.onStart()
+      owner.onResume()
+
+      // Compose is started after the host is attached and all tree owners are discoverable.
+      composeView.setContent {
+        EdgePanelOverlayContent(
+          container = container,
+          initialSection = section,
+          onClosePanel = ::closePanel,
+          onOpenSettingsApp = {
+            val intent =
+              Intent(context, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+              }
+            context.startActivity(intent)
+          },
+        )
+      }
+    } catch (error: Throwable) {
+      panelContainer = null
+      panelLifecycleOwner = null
       owner.onDestroy()
+      runCatching { windowManager.removeViewImmediate(wrapper) }
+      android.util.Log.e("AlawniEdge", "Unable to open floating panel", error)
+      throw error
     }
   }
 
   fun closePanel() {
-    val containerView = panelContainer ?: return
+    val view = panelContainer ?: return
+    val owner = panelLifecycleOwner
     panelContainer = null
-    runCatching { windowManager.removeViewImmediate(containerView) }
-    panelLifecycleOwner?.onDestroy()
     panelLifecycleOwner = null
-    // Trim cached bitmaps moderately when panel closes to keep idle memory tiny
+    owner?.onDestroy()
+    runCatching { windowManager.removeViewImmediate(view) }
     if (currentSettings.lowPowerMode) {
       container.appDiscoveryRepository.clearIconCache()
     } else {
