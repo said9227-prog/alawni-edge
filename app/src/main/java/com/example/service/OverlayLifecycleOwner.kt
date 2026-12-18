@@ -17,6 +17,9 @@ import androidx.savedstate.SavedStateRegistryOwner
 class OverlayLifecycleOwner : LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
   private val lifecycleRegistry = LifecycleRegistry(this)
   private val savedStateController = SavedStateRegistryController.create(this)
+  private var created = false
+  private var destroyed = false
+
   override val viewModelStore: ViewModelStore = ViewModelStore()
 
   override val lifecycle: Lifecycle
@@ -26,13 +29,23 @@ class OverlayLifecycleOwner : LifecycleOwner, ViewModelStoreOwner, SavedStateReg
     get() = savedStateController.savedStateRegistry
 
   fun onCreate() {
+    if (created || destroyed) return
+
+    // SavedStateRegistryController requires attach before restore. Omitting this
+    // throws IllegalStateException as soon as the floating handle opens the panel.
+    savedStateController.performAttach()
     savedStateController.performRestore(null)
+    created = true
+
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
   }
 
   fun onDestroy() {
+    if (!created || destroyed) return
+    destroyed = true
+
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
     lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
