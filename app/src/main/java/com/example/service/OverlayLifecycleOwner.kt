@@ -1,6 +1,5 @@
 package com.example.service
 
-import android.os.Bundle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -11,44 +10,52 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 
 /**
- * Lifecycle, ViewModelStore, and SavedState owner used only while the floating
- * Compose Edge Panel is open. Destroyed immediately upon closing to release memory.
+ * Lifecycle owners for a Compose panel hosted by WindowManager rather than an Activity.
+ * The owner is attached before the view enters the window and moved through the normal
+ * CREATED -> STARTED -> RESUMED sequence only after the overlay has been attached.
  */
 class OverlayLifecycleOwner : LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
-  private val lifecycleRegistry = LifecycleRegistry(this)
+  private val registry = LifecycleRegistry(this)
   private val savedStateController = SavedStateRegistryController.create(this)
-  private var created = false
+  private var attached = false
   private var destroyed = false
 
-  override val viewModelStore: ViewModelStore = ViewModelStore()
-
+  override val viewModelStore = ViewModelStore()
   override val lifecycle: Lifecycle
-    get() = lifecycleRegistry
-
+    get() = registry
   override val savedStateRegistry: SavedStateRegistry
     get() = savedStateController.savedStateRegistry
 
   fun onCreate() {
-    if (created || destroyed) return
-
-    // SavedStateRegistryController requires attach before restore. Omitting this
-    // throws IllegalStateException as soon as the floating handle opens the panel.
+    check(!destroyed) { "Overlay lifecycle owner is already destroyed" }
+    if (attached) return
     savedStateController.performAttach()
     savedStateController.performRestore(null)
-    created = true
+    registry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    attached = true
+  }
 
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_START)
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+  fun onStart() {
+    if (!attached || destroyed || registry.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+    registry.handleLifecycleEvent(Lifecycle.Event.ON_START)
+  }
+
+  fun onResume() {
+    if (!attached || destroyed || registry.currentState == Lifecycle.State.RESUMED) return
+    if (registry.currentState == Lifecycle.State.CREATED) onStart()
+    registry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
   }
 
   fun onDestroy() {
-    if (!created || destroyed) return
+    if (!attached || destroyed) return
     destroyed = true
-
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
-    lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    if (registry.currentState == Lifecycle.State.RESUMED) {
+      registry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
+    }
+    if (registry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+      registry.handleLifecycleEvent(Lifecycle.Event.ON_STOP)
+    }
+    registry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     viewModelStore.clear()
   }
 }
